@@ -240,7 +240,8 @@ const CONFIG = {
   typewriterSound: true,  // key-click sounds while the letter types
   soundVolume: 0.5,       // 0 (silent) to 1 (loud)
   startScreen: true,      // shows an "open the letter" tap first; browsers only allow sound after a tap
-  playSongOnOpen: true    // starts your song when "open the letter" is tapped (needs startScreen: true)
+  playSongOnOpen: true,   // starts your song when "open the letter" is tapped (needs startScreen: true)
+  skipTypingForReducedMotion: false  // true = show the whole letter at once for people who switch on "Reduce Motion"
 };
 /* ============================================================ */
 
@@ -319,7 +320,7 @@ function keepInView(el) {
 
 async function typeLetter() {
   keepAwake();
-  if (reduceMotion) { finishAll(); return; }
+  if (reduceMotion && CONFIG.skipTypingForReducedMotion) { finishAll(); return; }
   for (const p of paras) {
     p.done.after(p.cursor);
     for (let i = 0; i < p.text.length; i++) {
@@ -347,7 +348,13 @@ function rescue() {
   try { finishAll(); } catch (e) {}
   if (intro && intro.parentNode) intro.remove();
 }
-window.addEventListener("error", rescue);
+window.addEventListener("error", (e) => {
+  // Ignore errors that do not come from this page (browser extensions, ad blockers and so on)
+  const here = String(window.location.href).split("#")[0];
+  if (!e || !e.filename || String(e.filename).split("#")[0] !== here) return;
+  try { console.error("Letter page error:", e.message); } catch (x) {}
+  rescue();
+});
 
 $("skip").addEventListener("click", () => { skipped = true; finishAll(); });
 
@@ -613,7 +620,7 @@ function startLetter() {
   typeLetter().catch(rescue);
 }
 
-if (reduceMotion) {
+if (reduceMotion && CONFIG.skipTypingForReducedMotion) {
   intro.remove();
   startLetter();
 } else if (CONFIG.startScreen) {

@@ -29,6 +29,7 @@ These are all in the `CONFIG` block near the top of the script in `index.html`:
 - `typewriterSound` and `soundVolume`: the key-click sounds.
 - `startScreen`: shows the "open the letter" button first.
 - `playSongOnOpen`: starts the song when that button is tapped.
+- `skipTypingForReducedMotion`: leave as `false` so the letter always types out. Set to `true` to show the whole letter at once for people who use "Reduce Motion".
 
 ## Publish with GitHub Pages
 
