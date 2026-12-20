@@ -39,7 +39,14 @@ These are all in the `CONFIG` block near the top of the script in `index.html`:
 
 Because the file is called `index.html`, the link needs no file name on the end.
 
+## Works on
+
+Phones, tablets and computers: iPhone and iPad (Safari, Chrome), Android (Chrome, Samsung Internet, Firefox), and Windows, Mac and Linux (Chrome, Edge, Firefox, Safari). Use a browser from the last few years.
+
 ## Notes
+
+- If the letter fails to start for any reason, the page shows a short message instead of a blank screen. If you edit the letter and the page stops working, the usual cause is a missing quote mark or comma in the `paragraphs` list.
+- On iPhones and iPads the sound is set to play even if the side silent switch is on.
 
 - Browsers only allow sound after a tap, which is why the page starts with an "open the letter" button.
 - On a public repository, anyone can read the letter and download the song.
